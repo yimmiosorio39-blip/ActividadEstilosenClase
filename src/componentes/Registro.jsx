@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import './estilos.css';
 
-function Registro({agregarUsuario}) {
 
-   const [nombre, setNombre] = useState("");
+function Registro({ agregarUsuario }) {
+
+  const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [contraseña, setContraseña] = useState("");
 
-  const manejarSubmit = (e) => { e.preventDefault();
-  const nuevoUsuario = {
+  const manejarRegistro = () => {
+    const nuevoUsuario = {
       nombre,
       correo,
       contraseña,
@@ -20,9 +21,10 @@ function Registro({agregarUsuario}) {
     setCorreo("");
     setContraseña("");
   };
- return (
+
+  return (
     <div className="contenedor">
-      <form className="card" onSubmit={manejarSubmit}>
+      <div className="tarjeta">
 
         <h2>Registro de Usuario</h2>
 
@@ -41,15 +43,17 @@ function Registro({agregarUsuario}) {
         />
 
         <input
-          type="contraseña"
+          type="password"
           placeholder="Contraseña"
           value={contraseña}
           onChange={(e) => setContraseña(e.target.value)}
         />
 
-        <button type="submit">Registrarse</button>
+        <button onClick={manejarRegistro}>
+          Registrarse
+        </button>
 
-      </form>
+      </div>
     </div>
   );
 }

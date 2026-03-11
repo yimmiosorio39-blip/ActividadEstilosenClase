@@ -7,16 +7,16 @@ function Login() {
   const [correo, setCorreo] = useState("");
   const [contraseña, setContraseña] = useState("");
 
-  const manejarSubmit = (e) => {
-    e.preventDefault();
+  const manejarLogin = () => {
 
     console.log("Correo:", correo);
     console.log("Contraseña:", contraseña);
+
   };
 
   return (
     <div className="contenedor">
-      <form className="card" onSubmit={manejarSubmit}>
+      <div className="card">
 
         <h2>Iniciar Sesión</h2>
 
@@ -34,9 +34,11 @@ function Login() {
           onChange={(e) => setContraseña(e.target.value)}
         />
 
-        <button type="submit">Ingresar</button>
+        <button onClick={manejarLogin}>
+          Ingresar
+        </button>
 
-      </form>
+      </div>
     </div>
   );
 }

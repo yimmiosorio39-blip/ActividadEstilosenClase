@@ -11,7 +11,7 @@ function TablaUsuarios({ usuarios}) {
       <table>
         <thead>
           <tr>
-            <th>ID</th>
+            
             <th>Nombre</th>
             <th>Email</th>
           </tr>
@@ -19,8 +19,8 @@ function TablaUsuarios({ usuarios}) {
 
         <tbody>
           {usuarios.map((u) => (
-            <tr key={u.id}>
-              <td>{u.id}</td>
+            <tr key={u.nombre}>
+              
               <td>{u.nombre}</td>
               <td>{u.email}</td>
             </tr>
